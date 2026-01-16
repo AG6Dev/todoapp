@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="route_overview">Overview</string>
+    <string name="route_add_edit_task">Create/Edit Task\n</string>
+    <string name="route_view_task">View Task</string>
+</resources>
