@@ -9,12 +9,13 @@ import kotlinx.coroutines.launch
 class AddTaskScreenModel(
     private val taskRepository: TaskRepository
 ) : ScreenModel {
-    fun addTask(title: String, description: String) {
+    fun addTask(title: String, description: String, dueDate: Long?) {
         screenModelScope.launch {
             taskRepository.insertItem(
                 Task(
                     title = title,
-                    description = description
+                    description = description,
+                    dueDate = dueDate
                 )
             )
         }

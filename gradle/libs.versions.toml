@@ -19,7 +19,9 @@ koin = "4.1.1"
 room = "2.8.4"
 sqlite = "2.6.2"
 ksp = "2.3.0"
+kotlinx-datetime = "0.7.1"
 material-icons-core = "1.7.3"
+compose-material3 = "1.4.0"
 voyager = "1.1.0-beta03"
 
 [libraries]
@@ -51,6 +53,8 @@ voyager-navigator = { module = "cafe.adriel.voyager:voyager-navigator", version.
 voyager-screenModel = { module = "cafe.adriel.voyager:voyager-screenmodel", version.ref = "voyager" }
 voyager-transitions = { module = "cafe.adriel.voyager:voyager-transitions", version.ref = "voyager" }
 voyager-koin = { module = "cafe.adriel.voyager:voyager-koin", version.ref = "voyager" }
+
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

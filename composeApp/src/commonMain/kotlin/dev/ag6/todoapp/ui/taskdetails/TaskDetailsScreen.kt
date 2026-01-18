@@ -9,9 +9,7 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -24,7 +22,10 @@ import dev.ag6.todoapp.ui.ActionButton
 import dev.ag6.todoapp.ui.ActionableScreen
 import dev.ag6.todoapp.ui.TitledScreen
 import dev.ag6.todoapp.ui.edittodo.EditTaskScreen
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import org.koin.core.parameter.parametersOf
+import kotlin.time.Instant
 
 class TaskDetailsScreen(val taskId: Int) : TitledScreen, ActionableScreen {
     override val title: String = "Task Details"
@@ -77,5 +78,13 @@ private fun TaskDetailsContent(
 
         Text(text = task.title, style = MaterialTheme.typography.headlineMedium)
         Text(text = task.description, style = MaterialTheme.typography.bodyLarge)
+
+        Text(
+            text = task.dueDate?.let {
+                val localDate = Instant.fromEpochMilliseconds(it)
+                    .toLocalDateTime(TimeZone.currentSystemDefault())
+                "${localDate.day}/${localDate.month}/${localDate.year}"
+            } ?: "---"
+        )
     }
 }
