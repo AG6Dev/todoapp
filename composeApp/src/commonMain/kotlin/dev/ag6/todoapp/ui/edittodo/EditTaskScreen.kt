@@ -21,6 +21,8 @@ import dev.ag6.todoapp.model.Task
 import dev.ag6.todoapp.ui.TitledScreen
 import org.koin.core.parameter.parametersOf
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.time.Instant as JavaInstant
 
 
@@ -33,7 +35,6 @@ class EditTaskScreen(private val taskId: Int) : TitledScreen {
         val navigator = LocalNavigator.currentOrThrow
         val viewModel = koinScreenModel<EditTaskScreenModel> { parametersOf(taskId) }
         val uiState by viewModel.uiState.collectAsState()
-
 
         uiState.task?.let {
             EditTaskContent(it, viewModel, navigator)
@@ -58,8 +59,10 @@ private fun EditTaskContent(task: Task, model: EditTaskScreenModel, navigator: N
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(8.dp))
+
+        val localDate = task.dueDate.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT))
         OutlinedTextField(
-            value = "${task.dueDate.dayOfMonth}/${task.dueDate.monthValue}/${task.dueDate.year}",
+            value = localDate,
             onValueChange = {},
             label = { Text("Due Date") },
             modifier = Modifier.fillMaxWidth(),

@@ -19,7 +19,8 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.ag6.todoapp.ui.TitledScreen
 import java.time.ZoneId
-import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.time.Instant as JavaInstant
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,10 +47,10 @@ class AddTaskScreen : TitledScreen {
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(8.dp))
+
+            val localDate = uiState.dueDate?.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)) ?: ""
             OutlinedTextField(
-                value = uiState.dueDate?.let { date ->
-                    "${date.dayOfMonth}/${date.monthValue}/${date.year}"
-                } ?: "",
+                value = localDate,
                 onValueChange = {},
                 label = { Text("Due Date") },
                 modifier = Modifier.fillMaxWidth(),

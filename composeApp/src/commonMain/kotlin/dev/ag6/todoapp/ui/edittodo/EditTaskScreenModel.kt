@@ -2,14 +2,12 @@ package dev.ag6.todoapp.ui.edittodo
 
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
-import dev.ag6.todoapp.model.Task
 import dev.ag6.todoapp.repository.TaskRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
 import java.time.ZonedDateTime
 
 class EditTaskScreenModel(
