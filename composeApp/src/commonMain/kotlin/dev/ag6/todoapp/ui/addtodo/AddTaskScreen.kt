@@ -13,24 +13,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cafe.adriel.voyager.koin.koinScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.ag6.todoapp.ui.TitledScreen
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.Instant as JavaInstant
 
 @OptIn(ExperimentalMaterial3Api::class)
 class AddTaskScreen : TitledScreen {
-    override val title: String = "Add Todo"
+    override val title: String = "Create Task"
 
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
         val viewModel = koinScreenModel<AddTaskScreenModel>()
-        var title by remember { mutableStateOf("") }
-        var description by remember { mutableStateOf("") }
-        var dueDate by remember { mutableStateOf<Long?>(null) }
+        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
         var showDatePicker by remember { mutableStateOf(false) }
 
         Column(
@@ -39,17 +40,15 @@ class AddTaskScreen : TitledScreen {
                 .padding(16.dp)
         ) {
             OutlinedTextField(
-                value = title,
-                onValueChange = { title = it },
+                value = uiState.title,
+                onValueChange = viewModel::onTitleChanged,
                 label = { Text("Title") },
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
-                value = dueDate?.let { date ->
-                    val localDate = kotlin.time.Instant.fromEpochMilliseconds(date)
-                        .toLocalDateTime(TimeZone.currentSystemDefault())
-                    "${localDate.day}/${localDate.month.ordinal + 1}/${localDate.year}"
+                value = uiState.dueDate?.let { date ->
+                    "${date.dayOfMonth}/${date.monthValue}/${date.year}"
                 } ?: "",
                 onValueChange = {},
                 label = { Text("Due Date") },
@@ -63,8 +62,8 @@ class AddTaskScreen : TitledScreen {
             )
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
-                value = description,
-                onValueChange = { description = it },
+                value = uiState.description,
+                onValueChange = viewModel::onDescriptionChanged,
                 label = { Text("Description") },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -85,7 +84,7 @@ class AddTaskScreen : TitledScreen {
             Spacer(modifier = Modifier.height(16.dp))
             Button(
                 onClick = {
-                    viewModel.addTask(title, description, dueDate)
+                    viewModel.addTask()
                     navigator.pop()
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -98,7 +97,10 @@ class AddTaskScreen : TitledScreen {
                     onDismissRequest = { showDatePicker = false },
                     confirmButton = {
                         Button(onClick = {
-                            dueDate = datePickerState.selectedDateMillis
+                            datePickerState.selectedDateMillis?.let { millis ->
+                                val selectedDate = JavaInstant.ofEpochMilli(millis).atZone(ZoneId.systemDefault())
+                                viewModel.onDueDateChanged(selectedDate)
+                            }
                             showDatePicker = false
                         }) {
                             Text("OK")

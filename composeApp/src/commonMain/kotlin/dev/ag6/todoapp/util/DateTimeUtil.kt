@@ -6,11 +6,6 @@ import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
-fun formatEpochMillisToDateString(epochMillis: Long): String {
-    val date = Instant.fromEpochMilliseconds(epochMillis)
-    val localDateTime = date.toLocalDateTime(TimeZone.currentSystemDefault())
-    return "%04d-%02d-%02d".format(localDateTime.year, localDateTime.month.number, localDateTime.day)
-}
 
 
 /**

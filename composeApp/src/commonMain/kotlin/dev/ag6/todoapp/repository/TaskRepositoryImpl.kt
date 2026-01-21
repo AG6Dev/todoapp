@@ -9,8 +9,16 @@ class TaskRepositoryImpl(private val taskDao: TaskDao) : TaskRepository {
         return taskDao.insertItem(item)
     }
 
-    override fun getTasks(): Flow<List<Task>?> {
+    override fun getTasks(): Flow<List<Task>> {
         return taskDao.getTasks()
+    }
+
+    override fun getCompletedTasks(): Flow<List<Task>> {
+        return taskDao.getCompletedTasks()
+    }
+
+    override fun getPendingTasks(): Flow<List<Task>> {
+        return taskDao.getPendingTasks()
     }
 
     override fun getTask(id: Int): Flow<Task?> {

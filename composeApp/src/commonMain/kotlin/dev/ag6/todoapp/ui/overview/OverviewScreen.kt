@@ -11,10 +11,10 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
@@ -24,7 +24,7 @@ import dev.ag6.todoapp.ui.addtodo.AddTaskScreen
 import dev.ag6.todoapp.ui.component.card.TaskCard
 import dev.ag6.todoapp.ui.taskdetails.TaskDetailsScreen
 
-
+//TODO: Add sort by due date, filter, and search functionality
 class OverviewScreen : TitledScreen, Screen {
     override val title: String = "Overview"
 
@@ -33,7 +33,7 @@ class OverviewScreen : TitledScreen, Screen {
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
         val viewModel = koinScreenModel<OverviewScreenModel>()
-        val tasks by viewModel.tasks.collectAsState(initial = emptyList())
+        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
         Scaffold(
             floatingActionButton = {
@@ -46,14 +46,13 @@ class OverviewScreen : TitledScreen, Screen {
                 modifier = Modifier
                     .fillMaxSize(),
                 contentPadding = PaddingValues(8.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                tasks?.let {
-                    items(it) { task ->
-                        TaskCard(task = task, onClick = { navigator.push(TaskDetailsScreen(task.id)) })
-                    }
+                items(uiState.tasks) { task ->
+                    TaskCard(task = task, onClick = { navigator.push(TaskDetailsScreen(task.id)) })
                 }
             }
         }
+
     }
 }

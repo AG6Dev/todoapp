@@ -16,6 +16,12 @@ interface TaskDao {
     @Query("SELECT * FROM Task")
     fun getTasks(): Flow<List<Task>>
 
+    @Query("SELECT * FROM Task WHERE isCompleted = 1")
+    fun getCompletedTasks(): Flow<List<Task>>
+
+    @Query("SELECT * FROM Task WHERE isCompleted = 0")
+    fun getPendingTasks(): Flow<List<Task>>
+
     @Query("SELECT * FROM Task WHERE id = :id")
     fun getTask(id: Int): Flow<Task?>
 
