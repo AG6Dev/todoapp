@@ -2,15 +2,15 @@ package dev.ag6.todoapp
 
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
-import org.koin.core.context.startKoin
+import dev.ag6.todoapp.di.initKoin
 
 fun main() = application {
+    initKoin()
+
     Window(
         onCloseRequest = ::exitApplication,
         title = "todoapp",
     ) {
-        initKoin()
-
         App()
     }
 }

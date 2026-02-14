@@ -1,4 +1,4 @@
-package dev.ag6.todoapp
+package dev.ag6.todoapp.di
 
 import dev.ag6.todoapp.data.AppDatabase
 import dev.ag6.todoapp.repository.TaskRepository

@@ -1,7 +1,8 @@
-package dev.ag6.todoapp
+package dev.ag6.todoapp.di
 
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import dev.ag6.todoapp.data.AppDatabase
+import dev.ag6.todoapp.getDatabaseBuilder
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
